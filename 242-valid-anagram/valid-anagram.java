@@ -4,16 +4,16 @@ class Solution {
         HashMap<Character, Integer> map = new HashMap<>();
         for(int i=0;i<s.length();i++){
             char sChar = s.charAt(i);
+            int sCharFreq = map.getOrDefault(sChar,0);
+            map.put(sChar, sCharFreq+1);
+
             char tChar = t.charAt(i);
-            map.put(sChar, map.getOrDefault(sChar, 0) + 1);
-            map.put(tChar, map.getOrDefault(tChar, 0) - 1);
+            int tCharFreq = map.getOrDefault(tChar,0);
+            map.put(tChar, tCharFreq-1);
         }
-        for(int count: map.values()){
-            if(count!=0){
-                return false;
-            }
+        for(int count:map.values()){
+            if(count!=0) return false;
         }
         return true;
-
     }
 }
