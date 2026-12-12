@@ -15,7 +15,7 @@
  */
 class Solution {
     public TreeNode invertTree(TreeNode root) {
-        if(root == null || (root.right == null && root.left == null)) return root;
+        if(root == null) return root;
         TreeNode temp = root.left;
         root.left = root.right;
         root.right = temp;
