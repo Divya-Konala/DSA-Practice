@@ -1,17 +1,13 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] output = new char[s.length()];
+        char[] output = s.toCharArray();
         int prevCharAscii = 97;
-        for(int i=0;i<s.length();i++){
-            char ch=s.charAt(i);
-            int asciiValue = (int)ch;
-            if(asciiValue>=97 && asciiValue<=122){
-                output[i] = ch;
-                prevCharAscii=asciiValue;
-            }else if(asciiValue>=48 && asciiValue<=57){
-                char newChar = (char)(prevCharAscii + asciiValue - 48);
-                output[i] = newChar;
+        for(int i=0;i<output.length;i++){
+            int asciiOfCh = (int)output[i];
+            if(asciiOfCh>=48 && asciiOfCh<=57){
+                output[i] = (char)(prevCharAscii + asciiOfCh-48);
             }
+            prevCharAscii = asciiOfCh;
         }
         return new String(output);
     }
