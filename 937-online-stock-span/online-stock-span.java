@@ -6,8 +6,8 @@ class StockSpanner {
     
     public int next(int price) {
         prices.add(price);
-        int span=0;
-        for(int i=prices.size()-1;i>=0;i--){
+        int span=1;
+        for(int i=prices.size()-2;i>=0;i--){
             if(prices.get(i)>price) break;
             span++;
         }
